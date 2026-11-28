@@ -1,0 +1,36 @@
+[package]
+name = "hip4-bot"
+version = "0.1.0"
+edition = "2021"
+description = "Latency-first trading bot template for Hyperliquid HIP-4 outcome markets (outcome.xyz)"
+license = "MIT"
+
+[[bin]]
+name = "hip4-bot"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "signal", "sync", "net"] }
+tokio-tungstenite = { version = "0.24", default-features = false, features = ["connect", "rustls-tls-webpki-roots"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "http2"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+# msgpack, for the L1 action hash (must match the Python SDK's msgpack.packb byte-for-byte)
+rmp-serde = "1"
+# secp256k1 + keccak: EIP-712 signing without pulling in a full Ethereum stack
+k256 = { version = "0.13", features = ["ecdsa"] }
+sha3 = "0.10"
+hex = "0.4"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+tracing-appender = "0.2"
+dotenvy = "0.15"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
